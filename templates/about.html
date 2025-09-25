@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ t.about_us }} - {{ t.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body class="page-background">
+    
+    <header class="main-header static-header">
+        <div class="logo" onclick="window.location.href='/'" style="cursor: pointer;">{{ t.title }} 🌱</div>
+    </header>
+
+    <div class="container about-container">
+        <h1>{{ t.about_us }}</h1>
+        <p class="intro-paragraph">
+            {{ t.about_project }}
+        </p>
+
+        <div class="about-features">
+            <div class="feature-card">
+                <h3>Our Mission 🎯</h3>
+                <p>To empower farmers, researchers, and agricultural enthusiasts by providing accessible, data-driven tools that promote sustainable and efficient farming practices worldwide.</p>
+            </div>
+            <div class="feature-card">
+                <h3>The Power of Data 🔬</h3>
+                <p>Precision agriculture is not just about technology; it's about making smarter decisions. By analyzing key environmental factors, we help you choose the right crop for your conditions, optimizing yield and conserving resources.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Built for Everyone 🌍</h3>
+                <p>With a simple interface and multilingual support, RootLogic is designed for a diverse global audience, ensuring that anyone can benefit from the power of agricultural analytics without barriers.</p>
+            </div>
+        </div>
+
+        <button onclick="window.location.href='/{{ lang }}/prediction'">{{ t.proceed_to_analysis }}</button>
+    </div>
+
+</body>
+</html>

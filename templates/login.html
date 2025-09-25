@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ t.login }} - {{ t.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-container">
+    <div class="auth-box">
+        <h2>{{ t.welcome_back }}</h2>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages-auth">
+                {% for category, message in messages %}
+                    <div class="flash-message-auth {{ category }}">{{ message }}</div>
+                {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        <form class="auth-form" action="{{ url_for('login', lang=lang) }}" method="post">
+            <div class="form-group">
+                <label for="email">{{ t.email_address }}</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">{{ t.password }}</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit" class="cta-button btn btn-primary" style="width: 100%;">{{ t.login }}</button>
+        </form>
+        <p style="margin-top: 1.5rem;">{{ t.dont_have_account }} <a href="{{ url_for('signup', lang=lang) }}">{{ t.signup }}</a></p>
+    </div>
+</body>
+</html>

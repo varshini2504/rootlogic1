@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ t.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="home-page">
+    <div class="background-overlay"></div>
+    <header class="main-header">
+        <div class="logo">{{ t.title }} 🌱</div>
+        <div class="header-nav">
+            <a href="#" id="login-btn" class="nav-link">{{ t.login }}</a>
+            <a href="#" id="signup-btn" class="nav-link-primary">{{ t.signup }}</a>
+        </div>
+    </header>
+    <main class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">Unlock the Future of Farming</h1>
+            <p class="hero-subtitle">Harnessing data to cultivate healthier crops and sustainable growth. Your journey to precision agriculture starts here.</p>
+            <div class="language-toggle" id="language-toggle">
+                <button class="lang-btn" data-lang="en">English</button>
+                <button class="lang-btn" data-lang="ta">தமிழ்</button>
+            </div>
+            <a href="#" class="cta-button btn btn-accent" id="get-started-btn">{{ t.get_started }}</a>
+        </div>
+    </main>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

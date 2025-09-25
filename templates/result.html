@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ t.recommended_crop }} - {{ t.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container result-container">
+        <div class="result-card">
+            <h2 class="result-title">{{ t.recommended_crop }}</h2>
+            <div class="crop-name">
+                <h1>🌱 {{ crop }}</h1>
+            </div>
+            <div class="nutrient-status {% if deficiency %}deficiency{% else %}sufficient{% endif %}">
+                <h3>Nutrient Status</h3>
+                {% if deficiency %}
+                    <p><strong>{{ t.nutrient_deficiency }}:</strong></p>
+                    <ul style="list-style-type: none; padding-left: 0;">
+                        {% for d in deficiency %}
+                            <li style="margin-bottom: 0.5rem;">{{ d.capitalize() }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>{{ t.no_deficiency }}</p>
+                {% endif %}
+            </div>
+            <div class="result-actions">
+                {% if deficiency %}
+                    {% for d in deficiency %}
+                        <a href="{{ url_for('suggestions', lang=lang, deficiency=d) }}" class="btn btn-accent" style="margin-bottom: 0.5rem;">
+                            {{ t.fertilizer_tips }} for {{ d.capitalize() }}
+                        </a>
+                    {% endfor %}
+                {% endif %}
+                <a href="{{ url_for('prediction', lang=lang) }}" class="btn btn-primary">{{ t.predict_again }}</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

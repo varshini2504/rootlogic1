@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ t.suggestions_page }} - {{ t.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container result-container">
+        <div class="result-card">
+            <h2 class="result-title">{{ t.suggestions_page }} for {{ deficiency.capitalize() }}</h2>
+            <div class="suggestion-text">
+                {% if deficiency == 'nitrogen' %}
+                    <p>{{ t.nitrogen_deficiency_tips }}</p>
+                {% elif deficiency == 'phosphorus' %}
+                    <p>{{ t.phosphorus_deficiency_tips }}</p>
+                {% elif deficiency == 'potassium' %}
+                    <p>{{ t.potassium_deficiency_tips }}</p>
+                {% else %}
+                    <p>No specific deficiency information found.</p>
+                {% endif %}
+            </div>
+            <div class="result-actions">
+                <a href="{{ url_for('prediction', lang=lang) }}" class="btn btn-primary">{{ t.back_to_prediction }}</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
