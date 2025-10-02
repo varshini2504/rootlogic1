@@ -143,8 +143,15 @@ def get_user_by_id(user_id):
 def verify_user(email, password):
     """Verify user credentials from MongoDB or SQLite"""
     if mongodb_db is not None:
-        # Use the MongoDB database class
-        return db.verify_user(email, password)
+        # Use the MongoDB database class and normalize id field
+        user = db.verify_user(email, password)
+        if user:
+            try:
+                user['id'] = str(user['_id'])
+            except Exception:
+                pass
+            return user
+        return None
     else:
         user = get_user_by_email(email)
         if user and check_password_hash(user['password'], password):
